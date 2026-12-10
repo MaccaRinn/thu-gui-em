@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gửi em 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Be+Vietnam+Pro:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:'Be Vietnam Pro',sans-serif;color:#5a3a3f;
+background:linear-gradient(160deg,#fde2e4 0%,#f9d5e5 45%,#e8d6f0 100%);overflow-x:hidden;display:flex;align-items:center;justify-content:center;padding:24px}
+.heart{position:fixed;bottom:-40px;color:#f48fb1;opacity:.55;animation:rise linear infinite;pointer-events:none;user-select:none}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.card{position:relative;z-index:2;width:100%;max-width:420px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);
+border-radius:24px;padding:40px 28px;text-align:center;box-shadow:0 20px 50px rgba(190,90,120,.18)}
+.envelope{font-size:64px;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+h1{font-family:'Dancing Script',cursive;font-size:40px;color:#c2185b;margin:10px 0 6px}
+.hint{font-size:14px;opacity:.75;margin-bottom:22px}
+input{width:100%;padding:14px 16px;border:2px solid #f8bbd0;border-radius:14px;font-size:18px;text-align:center;letter-spacing:2px;
+outline:none;background:#fff;color:#5a3a3f;font-family:inherit}
+input:focus{border-color:#ec407a}
+button{margin-top:14px;width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(90deg,#ec407a,#f06292);
+color:#fff;font-size:16px;font-family:inherit;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.97)}
+.err{color:#d81b60;font-size:14px;min-height:20px;margin-top:12px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+#letter{display:none;position:relative;z-index:2;width:100%;max-width:680px;background:#fffaf5;border-radius:6px;
+padding:56px 40px 48px;box-shadow:0 25px 60px rgba(150,70,100,.25);
+background-image:repeating-linear-gradient(transparent,transparent 35px,rgba(236,64,122,.08) 36px);line-height:36px;
+opacity:0;transform:translateY(30px);transition:opacity 1.2s,transform 1.2s}
+#letter.show{opacity:1;transform:none}
+#letter h2{font-family:'Dancing Script',cursive;font-size:38px;color:#c2185b;margin-bottom:18px;line-height:1.2}
+#letter p{font-size:16.5px;margin-bottom:14px;text-align:justify;text-indent:1.5em}
+#letter .sign{font-family:'Dancing Script',cursive;font-size:30px;color:#c2185b;text-align:right;margin-top:26px;text-indent:0}
+@media(max-width:520px){#letter{padding:40px 22px 36px}#letter p{font-size:15.5px}}
+</style>
+</head>
+<body>
+<div class="card" id="lock">
+  <div class="envelope">💌</div>
+  <h1>Gửi em</h1>
+  <p class="hint">Một bức thư nhỏ chỉ dành cho em.<br>Nhập ngày đặc biệt của tụi mình để mở nhé 🤍</p>
+  <input id="pw" type="text" inputmode="numeric" placeholder="dd/mm/yy" autocomplete="off">
+  <button id="open">Mở thư</button>
+  <div class="err" id="err"></div>
+</div>
+<article id="letter"></article>
+<script>
+const DATA={"s":"N/vg+DN7C8fO8hvWBwQmBQ==","i":"mR0qU+rMHnHnzlgl","c":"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"};
+const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function unlock(){
+  const raw=document.getElementById('pw').value.replace(/\D/g,'');
+  // chấp nhận cả 27/11/22 và 27/11/2022
+  const pw=raw.length===8?raw.slice(0,4)+raw.slice(6):raw;
+  try{
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(DATA.s),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const txt=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(DATA.i)},key,b(DATA.c)));
+    show(txt);
+  }catch(e){
+    const err=document.getElementById('err'),card=document.getElementById('lock');
+    err.textContent='Chưa đúng rồi, em thử lại nha 🥺';
+    card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
+  }
+}
+function show(txt){
+  const L=document.getElementById('letter');
+  const h=document.createElement('h2');h.textContent='Gửi em, người mà anh thương';L.appendChild(h);
+  txt.split('\n').filter(Boolean).forEach(t=>{const p=document.createElement('p');p.textContent=t;L.appendChild(p)});
+  const s=document.createElement('p');s.className='sign';s.textContent='— Anh 🤍';L.appendChild(s);
+  document.getElementById('lock').style.display='none';
+  document.body.style.alignItems='flex-start';
+  L.style.display='block';requestAnimationFrame(()=>requestAnimationFrame(()=>L.classList.add('show')));
+}
+document.getElementById('open').onclick=unlock;
+document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+setInterval(()=>{const h=document.createElement('div');h.className='heart';h.textContent=['❤','💕','💗','🤍'][Math.random()*4|0];
+h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(6+Math.random()*6)+'s';
+document.body.appendChild(h);setTimeout(()=>h.remove(),12000)},500);
+</script>
+</body>
+</html>
