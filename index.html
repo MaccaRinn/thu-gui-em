@@ -70,16 +70,13 @@ function show(txt){
   const L=document.getElementById('letter');
   const h=document.createElement('h2');h.textContent='Thư gửi em';L.appendChild(h);
   txt.split('\n').filter(Boolean).forEach(t=>{const p=document.createElement('p');p.textContent=t;L.appendChild(p)});
-  const s=document.createElement('p');s.className='sign';s.textContent='— Anh 🤍';L.appendChild(s);
+  const s=document.createElement('p');s.className='sign';s.textContent='— Anh';L.appendChild(s);
   document.getElementById('lock').style.display='none';
   document.body.style.alignItems='flex-start';
   L.style.display='block';requestAnimationFrame(()=>requestAnimationFrame(()=>L.classList.add('show')));
 }
 document.getElementById('open').onclick=unlock;
 document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
-setInterval(()=>{const h=document.createElement('div');h.className='heart';h.textContent=['❤','💕','💗','🤍'][Math.random()*4|0];
-h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(6+Math.random()*6)+'s';
-document.body.appendChild(h);setTimeout(()=>h.remove(),12000)},500);
 </script>
 </body>
 </html>
